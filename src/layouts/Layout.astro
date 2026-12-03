@@ -920,5 +920,16 @@ const otherNav = (personal ? workNav : personalNav).map((l) => l.name);
         addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target as Node)) menu.open = false; });
       }
     </script>
+    <script>
+      // Links off the site, and PDFs, open in a new tab; pages on the site stay
+      // in this one (the click handler above skips target=_blank links).
+      for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+        const url = new URL(a.href, location.href);
+        if (url.protocol.startsWith('http') && (url.origin !== location.origin || url.pathname.endsWith('.pdf'))) {
+          a.target = '_blank';
+          a.rel = 'noopener';
+        }
+      }
+    </script>
   </body>
 </html>

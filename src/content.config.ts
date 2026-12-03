@@ -84,7 +84,11 @@ const notes = defineCollection({
   loader: {
     name: 'substack',
     load: async ({ store, parseData }) => {
-      const res = await fetch(`${site.substack}/feed`);
+      // Substack turns away bare requests from cloud IPs (GitHub Actions);
+      // a browser User-Agent gets the feed.
+      const res = await fetch(`${site.substack}/feed`, {
+        headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36' },
+      });
       if (!res.ok) throw new Error(`Substack feed: HTTP ${res.status}`);
       const xml = new XMLParser({ ignoreAttributes: false }).parse(await res.text());
       const items = [xml.rss.channel.item ?? []].flat();

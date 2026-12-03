@@ -6,7 +6,7 @@
 import { site } from '../site.config';
 
 // Profiles that identify the same person. Email is left out on purpose.
-const PROFILE_LINKS = ['GitHub', 'Google Scholar', 'Twitter / X', 'Substack'];
+const PROFILE_LINKS = ['GitHub', 'Google Scholar', 'LinkedIn', 'Substack'];
 
 export function personLd(siteUrl: URL) {
   const home = new URL(import.meta.env.BASE_URL, siteUrl).href;

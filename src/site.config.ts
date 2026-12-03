@@ -48,7 +48,7 @@ export const site = {
     { name: 'Substack', url: 'https://substack.com/@architg1' },
     { name: 'GitHub', url: 'https://github.com/architg1' },
     { name: 'Google Scholar', short: 'Scholar', url: 'https://scholar.google.com/citations?user=xn_Nd5kAAAAJ&hl=en' },
-    { name: 'Twitter / X', short: 'X', url: 'https://x.com/architgx' },
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/architgupta18/' },
     { name: 'Email', url: 'mailto:archit.gupta@uth.tmc.edu' },
   ],
 } as const;

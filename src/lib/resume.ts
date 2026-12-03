@@ -43,6 +43,23 @@ export interface PresentationItem {
   note?: string;
 }
 
+/** A publication as cited on the CV, APA style. Kept by hand rather than
+ * derived from src/content/publications/: APA author lists shorten past 19
+ * names and multi-word surnames (Abi Faraj) don't split reliably. */
+export interface PublicationItem {
+  authors: string;
+  year: string;
+  title: string;
+  venue: string;
+  /** Preprint server: its name is set upright, not italic like a journal. */
+  preprint?: boolean;
+  volume?: string;
+  issue?: string;
+  pages?: string;
+  note?: string;
+  doi?: string;
+}
+
 export interface SupervisionItem {
   students: string;
   title: string;
@@ -98,6 +115,7 @@ export interface Resume {
   work: WorkItem[];
   awards: AwardItem[];
   presentations: PresentationItem[];
+  publications: PublicationItem[];
   supervision: SupervisionItem[];
   teaching: TeachingItem[];
   visits: VisitItem[];

@@ -4,11 +4,24 @@
 // plus custom sections it has no slot for).
 import Layout from '../../layouts/Layout.astro';
 import {
-  educationSorted, workSorted, awardsSorted, presentationsSorted, volunteerSorted,
-  dateRange, formatDate,
+  resume, educationSorted, workSorted, awardsSorted, presentationsSorted,
+  dateRange, formatDate, type PublicationItem,
 } from '../../lib/resume';
+import { site } from '../../site.config';
 
-const sections = [
+interface Item {
+  when: string;
+  title?: string;
+  org?: string;
+  detail?: string;
+  note?: string;
+  pub?: PublicationItem;
+}
+// "Gupta, A." in an APA author list, to set it in bold.
+const [last, ...given] = site.name.split(' ').reverse();
+const me = `${last}, ${given.reverse().map((g) => `${g[0]}.`).join(' ')}`;
+
+const sections: { key: string; label: string; items: Item[] }[] = [
   {
     key: 'education',
     label: 'Education',
@@ -18,16 +31,6 @@ const sections = [
       org: e.institution,
       detail: [e.score, e.summary].filter(Boolean).join(' · '),
       note: e.thesis ? `Thesis: ${e.thesis}${e.thesisNote ? ` — ${e.thesisNote}` : ''}` : undefined,
-    })),
-  },
-  {
-    key: 'awards',
-    label: 'Awards and grants',
-    items: awardsSorted().map((a) => ({
-      when: formatDate(a.date),
-      title: a.title,
-      org: a.awarder,
-      detail: a.summary,
     })),
   },
   {
@@ -41,6 +44,11 @@ const sections = [
     })),
   },
   {
+    key: 'publications',
+    label: 'Publications',
+    items: resume.publications.map((p) => ({ when: p.year, pub: p })),
+  },
+  {
     key: 'presentations',
     label: 'Presentations',
     items: presentationsSorted().map((p) => ({
@@ -51,13 +59,13 @@ const sections = [
     })),
   },
   {
-    key: 'service',
-    label: 'Leadership',
-    items: volunteerSorted().map((v) => ({
-      when: v.term,
-      title: v.position,
-      org: v.organization,
-      detail: v.summary,
+    key: 'awards',
+    label: 'Awards',
+    items: awardsSorted().map((a) => ({
+      when: formatDate(a.date),
+      title: a.title,
+      org: a.awarder,
+      detail: a.summary,
     })),
   },
 ];
@@ -71,7 +79,7 @@ const sections = [
       <div></div>
       <div>
         <h1 class="page-title">Curriculum Vitae</h1>
-        <p class="page-intro">An overview of my education, research, and awards. The full CV is in the <a href={`${import.meta.env.BASE_URL}cv/archit-gupta-cv.pdf`}>PDF</a>.</p>
+        <p class="page-intro">An overview of my education, research, publications and awards. The full CV is in the <a href={`${import.meta.env.BASE_URL}cv/archit-gupta-cv.pdf`}>PDF</a>.</p>
       </div>
     </section>
 
@@ -83,6 +91,14 @@ const sections = [
             <li>
               <span class="meta">{item.when}</span>
               <div>
+                {item.pub && (
+                  <p class="cite">
+                    {item.pub.authors.split(me).map((part, i) => <>{i > 0 && <strong>{me}</strong>}{part}</>)}
+                    {' '}({item.pub.year}). {item.pub.title}. {item.pub.preprint ? item.pub.venue : <i>{item.pub.venue}{item.pub.volume && `, ${item.pub.volume}`}</i>}{item.pub.issue && `(${item.pub.issue})`}{item.pub.pages && `, ${item.pub.pages}`}.
+                    {item.pub.note && ` ${item.pub.note}.`}
+                    {item.pub.doi && <> <a href={`https://doi.org/${item.pub.doi}`}>https://doi.org/{item.pub.doi}</a></>}
+                  </p>
+                )}
                 {item.title && <span class="title">{item.title}</span>}
                 {item.org && <span class="sub">{item.org}</span>}
                 {item.detail && <span class="sub">{item.detail}</span>}
@@ -100,6 +116,9 @@ const sections = [
   .page-intro a { color: var(--ink); text-decoration-color: var(--accent); }
   .cv > li { grid-template-columns: 9rem minmax(0, 1fr); padding-bottom: 1.2rem; }
   .title { display: block; }
+  .cite { margin: 0; line-height: 1.5; }
+  .cite strong { color: var(--ink); font-weight: var(--w-title); }
+  .cite a { overflow-wrap: anywhere; }
   @media (max-width: 520px) {
     .cv > li { grid-template-columns: 1fr; gap: .1rem; }
   }

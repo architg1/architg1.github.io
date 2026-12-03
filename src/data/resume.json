@@ -9,10 +9,22 @@
       "countryCode": "US"
     },
     "profiles": [
-      { "network": "GitHub", "url": "https://github.com/architg1" },
-      { "network": "Google Scholar", "url": "https://scholar.google.com/citations?user=xn_Nd5kAAAAJ&hl=en" },
-      { "network": "Twitter", "url": "https://x.com/architgx" },
-      { "network": "Substack", "url": "https://substack.com/@architg1" }
+      {
+        "network": "GitHub",
+        "url": "https://github.com/architg1"
+      },
+      {
+        "network": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=xn_Nd5kAAAAJ&hl=en"
+      },
+      {
+        "network": "LinkedIn",
+        "url": "https://www.linkedin.com/in/architgupta18/"
+      },
+      {
+        "network": "Substack",
+        "url": "https://substack.com/@architg1"
+      }
     ]
   },
   "education": [
@@ -22,19 +34,19 @@
       "studyType": "PhD",
       "startDate": "2024-08",
       "endDate": "",
-      "summary": "Advisor: Dr. John H. Byrne."
+      "summary": "Advisor: Dr. John H. Byrne"
     },
     {
       "institution": "Nanyang Technological University, Singapore",
       "area": "Computer Science",
-      "studyType": "B.Eng.",
+      "studyType": "BEng",
       "startDate": "2020-08",
       "endDate": "2024-05"
     }
   ],
   "work": [
     {
-      "name": "Department of Neurobiology & Anatomy, UTHealth Houston",
+      "name": "Department of Neurobiology and Anatomy, UTHealth Houston",
       "position": "Graduate Student",
       "startDate": "2025-03",
       "endDate": "",
@@ -48,7 +60,7 @@
       "summary": "Dr. Kadir C. Akdemir"
     },
     {
-      "name": "MD Anderson Cancer Center, TRACTION",
+      "name": "TRACTION, MD Anderson Cancer Center",
       "position": "Computational Biology Intern",
       "startDate": "2023-05",
       "endDate": "2023-08",
@@ -62,11 +74,23 @@
       "summary": "Dr. Arlei Silva"
     },
     {
-      "name": "School of Mechanical & Aerospace Engineering, NTU",
+      "name": "Ernst & Young, Singapore",
+      "position": "Technology Consulting Intern, Data & Analytics",
+      "startDate": "2022-07",
+      "endDate": "2022-12"
+    },
+    {
+      "name": "School of Mechanical and Aerospace Engineering, Nanyang Technological University",
       "position": "Research Assistant",
       "startDate": "2022-08",
       "endDate": "2022-12",
       "summary": "Dr. Ablimit Aili"
+    },
+    {
+      "name": "Acronis, Singapore",
+      "position": "Machine Learning Research Intern",
+      "startDate": "2022-05",
+      "endDate": "2022-07"
     },
     {
       "name": "SP Group–NTU Joint Lab, Singapore",
@@ -76,28 +100,116 @@
     }
   ],
   "awards": [
-    { "title": "Travel Scholarship", "date": "2026", "awarder": "Neural Data Analysis Workshop, Flatiron Institute" },
-    { "title": "Trainee Professional Development Award", "date": "2025", "awarder": "Society for Neuroscience" },
-    { "title": "First Place, Pre-Candidacy Elevator Pitch", "date": "2025", "awarder": "Neuroscience Program Retreat" },
-    { "title": "Third Place, Pre-Candidacy Student Seminar Series", "date": "2025", "awarder": "Cancer Biology Program" },
-    { "title": "Travel Award", "date": "2025", "awarder": "Neuroscience Program" },
-    { "title": "First Place, Hanna Student Poster Award", "date": "2023", "awarder": "Community Modeling and Analysis System Conference" },
-    { "title": "First Place, AI Space Challenge", "date": "2022" },
-    { "title": "President's Research Scholar", "date": "2022", "awarder": "Nanyang Technological University" }
+    {
+      "title": "Travel Scholarship",
+      "date": "2026",
+      "awarder": "Neural Data Analysis Workshop, Flatiron Institute"
+    },
+    {
+      "title": "Trainee Professional Development Award",
+      "date": "2025",
+      "awarder": "Society for Neuroscience"
+    },
+    {
+      "title": "First Place, Pre-Candidacy Elevator Pitch",
+      "date": "2025",
+      "awarder": "Neuroscience Program Retreat"
+    },
+    {
+      "title": "Third Place, Pre-Candidacy Student Seminar Series",
+      "date": "2024",
+      "awarder": "Cancer Biology Program"
+    },
+    {
+      "title": "First Place, Hanna Student Poster Award",
+      "date": "2023",
+      "awarder": "Community Modelling and Analysis System Conference"
+    },
+    {
+      "title": "First Place, AI Space Challenge",
+      "date": "2022"
+    },
+    {
+      "title": "President's Research Scholar",
+      "date": "2022",
+      "awarder": "Nanyang Technological University"
+    }
   ],
   "presentations": [
-    { "title": "Tensor component analysis of egestive priming in Aplysia", "venue": "Society for Neuroscience Annual Meeting, San Diego, CA", "date": "2025", "note": "Poster" },
-    { "title": "Dimensionality reduction reveals neuronal ensembles mediating motor behavior", "venue": "Neuroscience Fall Symposium, Houston, TX", "date": "2025", "note": "Oral" },
-    { "title": "Finding doubles in malignant peripheral nerve sheath tumors", "venue": "Cancer Biology Student Seminar Series, Houston, TX", "date": "2024", "note": "Oral" },
-    { "title": "Predicting precipitable water vapour using explainable machine learning", "venue": "22nd Community Modeling and Analysis System Conference, Chapel Hill, NC", "date": "2023", "note": "Poster" },
-    { "title": "A low-cost lane-following algorithm for cyber-physical robots", "venue": "10th International Conference of Undergraduate Research, Singapore", "date": "2022", "note": "Oral" }
+    {
+      "title": "A graph neural network approach for inferring neuronal connectivity",
+      "venue": "Neuroscience Fall Symposium, Houston, TX",
+      "date": "2026",
+      "note": "Talk"
+    },
+    {
+      "title": "Tensor component analysis of egestive priming in Aplysia",
+      "venue": "Society for Neuroscience Annual Meeting, San Diego, CA",
+      "date": "2025",
+      "note": "Poster"
+    },
+    {
+      "title": "Dimensionality reduction reveals neuronal ensembles mediating motor behavior",
+      "venue": "Neuroscience Fall Symposium, Houston, TX",
+      "date": "2025",
+      "note": "Talk"
+    },
+    {
+      "title": "Finding doublets in malignant peripheral nerve sheath tumors",
+      "venue": "Cancer Biology Student Seminar Series, Houston, TX",
+      "date": "2024",
+      "note": "Talk"
+    },
+    {
+      "title": "Predicting precipitable water vapor using explainable machine learning techniques",
+      "venue": "22nd Annual Community Modelling and Analysis System (CMAS) Conference, Chapel Hill, NC",
+      "date": "2023",
+      "note": "Poster"
+    },
+    {
+      "title": "A low-cost lane-following algorithm for cyber-physical robots",
+      "venue": "10th International Conference of Undergraduate Research (ICUR), Singapore",
+      "date": "2022",
+      "note": "Talk"
+    },
+    {
+      "title": "A machine learning approach to predicting single event upsets",
+      "venue": "2nd International Student Conference on Artificial Intelligence (STCAI), Singapore",
+      "date": "2022",
+      "note": "Talk"
+    }
   ],
   "supervision": [],
   "teaching": [],
   "visits": [],
-  "volunteer": [
-    { "position": "Vice Chair, Hackers for Charity", "organization": "NTU Open Source Society", "term": "2022.08 – 2023.05", "date": "2022-08" },
-    { "position": "Honorary General Secretary", "organization": "NTU Social Impact Catalyst", "term": "2021.08 – 2022.07", "date": "2021-08" }
-  ],
-  "languages": []
+  "volunteer": [],
+  "languages": [],
+  "publications": [
+    {
+      "authors": "Gupta, A., Neveu, C. L., & Byrne, J. H.",
+      "year": "2026",
+      "title": "Graph neural network approach for inferring neuronal connectivity",
+      "venue": "bioRxiv",
+      "preprint": true,
+      "doi": "10.64898/2026.10.28.762597"
+    },
+    {
+      "authors": "Gupta, A., Neveu, C. L., Cropper, E. C., & Byrne, J. H.",
+      "year": "2026",
+      "title": "Motor priming is associated with widespread recruitment into neural ensembles and more rapid ensemble transitions",
+      "venue": "iScience",
+      "volume": "29",
+      "issue": "9",
+      "pages": "Article 117375",
+      "doi": "10.1016/j.isci.2026.117375"
+    },
+    {
+      "authors": "Lawson, N. M., Martín-Barrio, I., Ye, L., Zhao, B., Cho, C. Y., Abi Faraj, C., Mitchell, T., Unal, M., Beernaert, B., Guimaraes Martins, I., Pizzi, M., Gupta, A., Yin, E., Banu, M., Lissanu, Y., Shaffer, S., Perni, S., Li, J., Alvarez-Breckenridge, C. A., … Akdemir, K. C.",
+      "year": "2026",
+      "title": "Pervasive ERBB2 amplification and immune exclusion characterize esophageal adenocarcinoma brain metastases with divergent clinical outcomes",
+      "venue": "Cancer Cell",
+      "note": "Advance online publication",
+      "doi": "10.1016/j.ccell.2026.10.016"
+    }
+  ]
 }

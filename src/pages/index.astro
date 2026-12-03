@@ -33,8 +33,7 @@ const personJson = jsonLd({ '@context': 'https://schema.org', ...personLd(Astro.
         <img src={`${base}${site.avatar}`} alt={`Portrait of ${site.name}`} width="800" height="800" />
       </figure>
       <h1 class="lede">
-        I study how neural circuits learn,<br class="lede-break" />
-        and how they remember.
+        I develop and apply computational approaches to study how small neuronal circuits learn and remember.
       </h1>
     </section>
 
@@ -175,9 +174,11 @@ const personJson = jsonLd({ '@context': 'https://schema.org', ...personLd(Astro.
     .portrait img { transition: none; }
   }
 
+  /* Even line lengths, no lone last word. */
+  .lede { text-wrap: balance; }
+
   @media (max-width: 760px) {
     .row.hero { row-gap: 2rem; }
     .portrait { width: min(100%, 20rem); }
-    .lede-break { display: none; }
   }
 </style>

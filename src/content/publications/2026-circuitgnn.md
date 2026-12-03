@@ -5,7 +5,8 @@ authors:
   - Curtis L. Neveu
   - John H. Byrne
 date: 2026-11-03
-venue: "bioRxiv preprint"
+venue: "bioRxiv"
+order: 1
 venueShort: "bioRxiv"
 type: Preprint
 keyFindings:

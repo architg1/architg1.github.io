@@ -11,6 +11,7 @@ import {
   isOwner,
   actionLinks,
   bibtexFor,
+  venueLine,
   thumbSrc,
   ogSrc,
   figureSrc,
@@ -56,7 +57,7 @@ const description = clip(summary ?? abstract);
 // depends on the kind of publication.
 const d = pub.data.date;
 const pad = (n: number) => String(n).padStart(2, '0');
-const scholarDate = `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())}`;
+const scholarDate = `${d.getUTCFullYear()}/${pad(d.getUTCMonth() + 1)}/${pad(d.getUTCDate())}`;
 const kind = (pub.data.type ?? '').toLowerCase();
 const venueTag = kind.includes('journal')
   ? 'citation_journal_title'
@@ -109,6 +110,9 @@ const scholarlyArticle = {
     {pub.data.authors.map((a) => <meta name="citation_author" content={a} />)}
     <meta name="citation_publication_date" content={scholarDate} />
     <meta name={venueTag} content={pub.data.venue} />
+    {pub.data.volume && <meta name="citation_volume" content={pub.data.volume} />}
+    {pub.data.issue && <meta name="citation_issue" content={pub.data.issue} />}
+    {pub.data.pages && <meta name="citation_firstpage" content={pub.data.pages.split(/[–-]/)[0]} />}
     {doi && <meta name="citation_doi" content={doi} />}
     {pdfUrl && <meta name="citation_pdf_url" content={pdfUrl} />}
     <meta name="citation_abstract_html_url" content={pageUrl} />
@@ -128,7 +132,7 @@ const scholarlyArticle = {
           ))}
         </p>
         <p class="venue">
-          {pub.data.venue}, {yearOf(pub)}
+          {venueLine(pub)}, {yearOf(pub)}
           {pub.data.note ? <span> · {pub.data.note}</span> : null}
         </p>
         {pub.data.award && <p class="award">{pub.data.award}</p>}

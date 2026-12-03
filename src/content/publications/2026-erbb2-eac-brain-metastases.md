@@ -33,6 +33,8 @@ authors:
   - Kadir C. Akdemir
 date: 2026-12-01
 venue: "Cancer Cell"
+volume: "45"
+order: 3
 venueShort: "Cancer Cell"
 type: Journal article
 keyFindings:

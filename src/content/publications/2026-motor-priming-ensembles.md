@@ -6,7 +6,11 @@ authors:
   - Elizabeth C. Cropper
   - John H. Byrne
 date: 2026-08-29
-venue: "iScience 29(9), 117375"
+venue: "iScience"
+volume: "29"
+issue: "9"
+pages: "117375"
+order: 2
 venueShort: "iScience"
 type: Journal article
 keyFindings:

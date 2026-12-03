@@ -5,7 +5,7 @@
 // homepage portrait), then title, authors, venue and links.
 import Layout from '../../layouts/Layout.astro';
 import Feature from '../../components/Feature.astro';
-import { getPublications, groupByYear, isOwner, actionLinks, leadPub, plainAbstract, pubHref, thumbSrc } from '../../lib/pubs';
+import { getPublications, groupByYear, isOwner, actionLinks, leadPub, plainAbstract, pubHref, thumbSrc, venueLine } from '../../lib/pubs';
 import { clip as cut } from '../../lib/text';
 
 // One paper leads the page: the one marked `featured: true`, else the newest.
@@ -63,7 +63,7 @@ const groups = groupByYear(all.filter((p) => p !== lead));
                     ))}
                   </span>
                   <span class="sub venue">
-                    {p.data.venue}{p.data.note ? ` · ${p.data.note}` : ''}
+                    {venueLine(p)}{p.data.note ? ` · ${p.data.note}` : ''}
                   </span>
                   {p.data.award && <span class="sub award">{p.data.award}</span>}
                   {actionLinks(p).length > 0 && (

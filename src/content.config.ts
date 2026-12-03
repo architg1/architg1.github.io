@@ -19,6 +19,11 @@ const publications = defineCollection({
     date: z.coerce.date(), // publication date — the year is derived from this
     venue: z.string(), // full venue name, e.g. "Benelux Conference on AI (BNAIC)"
     venueShort: z.string().optional(), // short badge, e.g. "BNAIC"
+    volume: z.string().optional(), // journal volume, e.g. "29"
+    issue: z.string().optional(), // journal issue, e.g. "9"
+    pages: z.string().optional(), // page range or article number, e.g. "117375"
+    // Manual position on the lists (1 = first); unset papers follow, newest first.
+    order: z.number().optional(),
     type: z.string().optional(), // e.g. "Conference paper", "Journal article"
     note: z.string().optional(), // e.g. "Master's project", "Equal Author Contribution"
     award: z.string().optional(), // e.g. "Best Poster Honorable Mention" — rendered as a badge

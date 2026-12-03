@@ -67,6 +67,8 @@ paper's own page and supports **Markdown**: emphasis, links, lists, paragraphs.
 | `venue`       |    ✓     | Full venue name.                                             |
 | `venueShort`  |          | Short badge shown on the list (defaults to nothing).         |
 | `type`        |          | Free text, e.g. "Journal article".                           |
+| `volume`, `issue`, `pages` |   | Journal citation details, shown as "iScience 29(9), 117375" and put in the BibTeX. |
+| `order`       |          | Manual list position (1 = first, and leads /pubs/ as "Latest"); papers without it follow, newest first. |
 | `note`        |          | Short italic highlight, e.g. "Equal Author Contribution".    |
 | `award`       |          | A prize or honor, e.g. "Best Poster Honorable Mention" — shown as a gold badge (list, paper page, tooltip, cover ribbon), distinct from `note`. |
 | `summary`     |          | Plain-language summary. Shown as "In short" on the paper page, used as the search/share snippet, the JSON-LD `description` and the paper's line in `/llms.txt`. |

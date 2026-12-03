@@ -21,13 +21,21 @@ const PUBLIC_DIR = join(process.cwd(), 'public');
 /** "2024-foo" from "2024-foo.pdf". */
 const fileStem = (file: string) => file.replace(/\.pdf$/i, '');
 
-/** All non-draft publications, newest first. */
+/** All non-draft publications: by `order` where set, then newest first. */
 export async function getPublications(): Promise<Pub[]> {
   const pubs = await getCollection('publications', ({ data }) => !data.draft);
-  return pubs.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return pubs.sort((a, b) =>
+    (a.data.order ?? Infinity) - (b.data.order ?? Infinity) || b.data.date.valueOf() - a.data.date.valueOf());
 }
 
-export const yearOf = (p: Pub) => p.data.date.getFullYear();
+export const yearOf = (p: Pub) => p.data.date.getUTCFullYear();
+
+/** Venue with volume(issue), pages, as cited: "iScience 29(9), 117375". */
+export const venueLine = (p: Pub) => {
+  const { venue, volume, issue, pages } = p.data;
+  const vol = volume ? ` ${volume}${issue ? `(${issue})` : ''}` : '';
+  return `${venue}${vol}${pages ? `, ${pages}` : ''}`;
+};
 
 /** Groups publications by year, descending. */
 export function groupByYear(pubs: Pub[]): { year: number; items: Pub[] }[] {
@@ -104,19 +112,24 @@ export const pubHref = (p: Pub) => `${import.meta.env.BASE_URL}pubs/${p.id}/`;
 
 /**
  * Returns the paper's BibTeX: the `bibtex` frontmatter verbatim if present,
- * otherwise a reasonable @inproceedings entry generated from the metadata.
+ * otherwise an entry generated from the metadata: @article for journal
+ * articles and preprints, @inproceedings for everything else.
  */
 export function bibtexFor(p: Pub): string {
   if (p.data.bibtex) return p.data.bibtex.trim();
 
   const key = p.id.replace(/[^\w-]/g, '');
+  const article = /journal|preprint/i.test(p.data.type ?? '');
   const lines = [
-    `@inproceedings{${key},`,
+    `@${article ? 'article' : 'inproceedings'}{${key},`,
     `  title     = {${p.data.title}},`,
     `  author    = {${p.data.authors.join(' and ')}},`,
-    `  booktitle = {${p.data.venue}},`,
-    `  year      = {${yearOf(p)}},`,
+    `  ${article ? 'journal  ' : 'booktitle'} = {${p.data.venue}},`,
   ];
+  if (p.data.volume) lines.push(`  volume    = {${p.data.volume}},`);
+  if (p.data.issue) lines.push(`  number    = {${p.data.issue}},`);
+  if (p.data.pages) lines.push(`  pages     = {${p.data.pages}},`);
+  lines.push(`  year      = {${yearOf(p)}},`);
   if (p.data.links?.doi) lines.push(`  doi       = {${p.data.links.doi}},`);
   const note = [p.data.note, p.data.award].filter(Boolean).join(', ');
   if (note) lines.push(`  note      = {${note}},`);

@@ -10,7 +10,7 @@
 //   • notes            → Substack, via src/content.config.ts
 import Layout from '../layouts/Layout.astro';
 import { site } from '../site.config';
-import { getPublications, yearOf, pubHref } from '../lib/pubs';
+import { getPublications, yearOf, pubHref, venueLine } from '../lib/pubs';
 import { getNotes, noteHref } from '../lib/notes';
 import { personLd, jsonLd } from '../lib/seo';
 
@@ -61,7 +61,7 @@ const personJson = jsonLd({ '@context': 'https://schema.org', ...personLd(Astro.
             <span class="meta">{yearOf(p)}</span>
             <span>
               <a href={pubHref(p)}>{p.data.title}</a>
-              {p.data.venue && <span class="sub">{p.data.venue}</span>}
+              <span class="sub">{venueLine(p)}</span>
             </span>
           </li>
         ))}

@@ -1,0 +1,81 @@
+---
+// Colophon: how this site is made. Reached only from the name in the footer;
+// kept out of search engines and the sitemap (see NOINDEX in astro.config).
+import Layout from '../../layouts/Layout.astro';
+import { site } from '../../site.config';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout title="Colophon" description="How this site is made." noindex>
+  <main class="wrap">
+    <section class="row page-head" data-reveal>
+      <div></div>
+      <div>
+        <h1 class="page-title">Colophon</h1>
+        <p class="page-intro">
+          How this site is made, for anyone who clicked my name to find out.
+        </p>
+      </div>
+    </section>
+
+    <section class="row" data-reveal>
+      <h2 class="label">Design</h2>
+      <div class="prose">
+        <p>
+          The design and code are adapted from <a href="https://daanvdweijden.com">Daan van der Weijden</a>'s
+          site (<a href="https://github.com/daanvdweijden/daanvdweijden.github.io">source</a>). All credit
+          for the look and the motion goes to him.
+        </p>
+      </div>
+    </section>
+
+    <section class="row" data-reveal>
+      <h2 class="label">Built with</h2>
+      <div class="prose">
+        <p>
+          <a href="https://astro.build">Astro</a>, as a fully static site, hosted on GitHub Pages.
+          Scrolling and the animations that come with it run on <a href="https://gsap.com">GSAP</a>.
+        </p>
+        <p>
+          Built together with <a href="https://claude.com/claude-code">Claude Code</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="row" data-reveal>
+      <h2 class="label">Type and colour</h2>
+      <div class="prose">
+        <p>
+          One typeface, <a href="https://allo.joshpuckett.me">Allo</a> by Josh Puckett,
+          in its variable cut, for everything.
+        </p>
+        <p>
+          Two colours, Burnt Orange and Grayish Blue, both named and paired in Seigensha's <i>A Dictionary of Color Combinations</i>, Vol. 1. The work pages show orange on blue, the notes swap them, and the switch in the footer lets you pick one for the whole site.
+        </p>
+      </div>
+    </section>
+
+    <section class="row" data-reveal>
+      <h2 class="label">Where the content comes from</h2>
+      <div class="prose">
+        <p>
+          Publications are one Markdown file each. The <a href={`${base}cv/`}>CV</a> page is a summary; the full CV is a PDF.
+          The <a href={`${base}notes/`}>notes</a> are my <a href={site.substack}>Substack</a> posts, read from its feed when the
+          site builds: on every change, and once a day regardless.
+        </p>
+      </div>
+    </section>
+
+    <section class="row" data-reveal>
+      <h2 class="label">Privacy</h2>
+      <div class="prose">
+        <p>
+          No trackers and no analytics. The one thing this site remembers about
+          you is your colour-scheme choice, if you make one, kept in your own
+          browser. Images in the notes are served by Substack.
+        </p>
+      </div>
+    </section>
+  </main>
+</Layout>

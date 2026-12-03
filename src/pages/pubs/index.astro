@@ -1,0 +1,127 @@
+---
+// Publications: one row per year (year as the label). Each paper shows its
+// first-page thumbnail in the narrow meta column; on hover it lifts slightly
+// and an accent square slides out from behind it (the same move as the
+// homepage portrait), then title, authors, venue and links.
+import Layout from '../../layouts/Layout.astro';
+import Feature from '../../components/Feature.astro';
+import { getPublications, groupByYear, isOwner, actionLinks, leadPub, plainAbstract, pubHref, thumbSrc } from '../../lib/pubs';
+import { clip as cut } from '../../lib/text';
+
+// One paper leads the page: the one marked `featured: true`, else the newest.
+const all = await getPublications();
+const lead = leadPub(all);
+const groups = groupByYear(all.filter((p) => p !== lead));
+---
+
+<Layout title="Publications" active="publications">
+  <main class="wrap">
+    <section class="row page-head" data-reveal>
+      <div></div>
+      <div>
+        <h1 class="page-title">Publications</h1>
+        <p class="page-intro">Papers and preprints. The full list is on <a href="https://scholar.google.com/citations?user=xn_Nd5kAAAAJ&hl=en">Google Scholar</a>.</p>
+      </div>
+    </section>
+
+    {lead && (
+      <Feature href={pubHref(lead)} img={thumbSrc(lead)} label={lead.data.featured ? 'Featured' : 'Latest'} page>
+        <span class="f-meta">{lead.data.venueShort ?? lead.data.venue}{lead.data.note ? ` · ${lead.data.note}` : ''}</span>
+        <a class="f-title" href={pubHref(lead)}>{lead.data.title}</a>
+        <span class="sub authors lead-authors">
+          {lead.data.authors.map((a, i) => (
+            <>{i > 0 ? ', ' : ''}<span class:list={['author', { me: isOwner(a) }]}>{a}</span></>
+          ))}
+        </span>
+        {lead.data.award && <span class="sub award">{lead.data.award}</span>}
+        <p class="f-text">{cut(lead.data.summary ?? plainAbstract(lead), 320)}</p>
+        {actionLinks(lead).length > 0 && (
+          <span class="actions">
+            {actionLinks(lead).map((l) => <a href={l.href}>{l.label}</a>)}
+          </span>
+        )}
+      </Feature>
+    )}
+
+    {groups.map((g) => (
+      <section class="row" data-reveal>
+        <h2 class="label">{g.year}</h2>
+        <ol class="list pubs">
+          {g.items.map((p) => {
+            const thumb = thumbSrc(p);
+            return (
+              <li>
+                <a class="thumb" href={pubHref(p)} aria-hidden="true" tabindex="-1">
+                  {thumb && <span class="block" />}
+                  {thumb && <img src={thumb} alt="" loading="lazy" onload="this.parentNode.classList.add('loaded')" />}
+                </a>
+                <div>
+                  <a class="title" href={pubHref(p)}>{p.data.title}</a>
+                  <span class="sub authors">
+                    {p.data.authors.map((a, i) => (
+                      <>{i > 0 ? ', ' : ''}<span class:list={['author', { me: isOwner(a) }]}>{a}</span></>
+                    ))}
+                  </span>
+                  <span class="sub venue">
+                    {p.data.venue}{p.data.note ? ` · ${p.data.note}` : ''}
+                  </span>
+                  {p.data.award && <span class="sub award">{p.data.award}</span>}
+                  {actionLinks(p).length > 0 && (
+                    <span class="actions">
+                      {actionLinks(p).map((l) => <a href={l.href}>{l.label}</a>)}
+                    </span>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))}
+  </main>
+</Layout>
+
+<style>
+  .pubs > li { padding-bottom: 1.8rem; }
+  .title { font-size: 1.08rem; line-height: 1.35; font-weight: var(--w-title); }
+  /* Co-authors muted, my name bold in ink; the venue below is ink italic,
+     so the two never run together. */
+  .list .authors { color: var(--muted); margin-top: .3rem; }
+  .author.me { color: var(--ink); font-weight: calc(var(--w-strong) + 50); }
+  .lead-authors { display: block; color: var(--muted); font-size: .9rem; margin-top: .5rem; }
+  .actions a { text-decoration: underline; text-decoration-color: var(--line); }
+  .actions a:hover { text-decoration-color: var(--accent); }
+  .list .venue { color: var(--ink); font-style: italic; margin-top: .25rem; }
+  .award { color: var(--accent); }
+  .actions { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin-top: .7rem; font-size: .9rem; }
+  .list .actions a { text-decoration: underline; text-decoration-color: var(--line); }
+  .list .actions a:hover { text-decoration-color: var(--accent); }
+
+  /* Thumbnail: the covers are black and white anyway, so instead of a colour
+     reveal they borrow the portrait's motion. An accent square hides behind
+     the page; on hover the page lifts up-left and grows a little while the
+     square slides out down-right. */
+  .thumb { display: block; align-self: start; position: relative; isolation: isolate; }
+  .thumb img {
+    position: relative; z-index: 1;
+    width: 100%; height: auto; display: block;
+    outline: 1px solid var(--line);
+    transition: transform .7s cubic-bezier(.22, .61, .36, 1);
+  }
+  .thumb .block {
+    position: absolute; right: 0; bottom: 0; width: 60%; aspect-ratio: 1 / 1;
+    background: var(--accent);
+    transition: transform .7s cubic-bezier(.22, .61, .36, 1);
+    /* Hidden until the lazy image has loaded, so the square never shows
+       on its own before the page covers it. */
+    visibility: hidden;
+  }
+  .thumb.loaded .block { visibility: visible; }
+  @media (hover: hover) {
+    .pubs > li:hover .thumb img { transform: translate(-3%, -2%) scale(1.04); }
+    .pubs > li:hover .thumb .block { transform: translate(26%, 22%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .thumb img, .thumb .block { transition: none; }
+  }
+</style>

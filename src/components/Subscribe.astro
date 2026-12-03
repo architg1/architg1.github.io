@@ -1,0 +1,37 @@
+---
+// Email sign-up for new notes: hands the address to Substack's subscribe
+// page (it prefills `email`), where the visitor confirms.
+import { site } from '../site.config';
+
+interface Props {
+  label?: string;
+}
+const { label = 'Get new notes by email' } = Astro.props;
+// Unique per form: a note can have a mid-note sign-up and one at the end.
+const id = `sub-email-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<form class="subscribe" action={`${site.substack}/subscribe`} method="get" target="_blank">
+    <label for={id}>{label}</label>
+    <div class="sub-row">
+      <input id={id} type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+      <button type="submit">Subscribe</button>
+    </div>
+</form>
+
+<style>
+  .subscribe { margin: 0; font-size: .95rem; }
+  .subscribe label { display: block; color: var(--muted); margin-bottom: .4rem; }
+  .sub-row { display: flex; gap: .5rem; max-width: 26rem; }
+  .sub-row input[type='email'] {
+    flex: 1; min-width: 0; font: inherit; color: var(--ink); background: transparent;
+    border: 1px solid var(--line); border-radius: 2px; padding: .4rem .6rem;
+  }
+  .sub-row input[type='email']::placeholder { color: var(--muted); opacity: .7; }
+  .sub-row button {
+    font: inherit; color: var(--bg); background: var(--ink); border: 1px solid var(--ink);
+    border-radius: 2px; padding: .4rem .9rem; cursor: pointer;
+  }
+  .sub-row button:hover { opacity: .85; }
+  .sub-row :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>

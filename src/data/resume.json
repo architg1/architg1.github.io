@@ -1,0 +1,103 @@
+{
+  "basics": {
+    "name": "Archit Gupta",
+    "label": "PhD Student",
+    "email": "archit.gupta@uth.tmc.edu",
+    "location": {
+      "city": "Houston",
+      "region": "Texas",
+      "countryCode": "US"
+    },
+    "profiles": [
+      { "network": "GitHub", "url": "https://github.com/architg1" },
+      { "network": "Google Scholar", "url": "https://scholar.google.com/citations?user=xn_Nd5kAAAAJ&hl=en" },
+      { "network": "Twitter", "url": "https://x.com/architgx" },
+      { "network": "Substack", "url": "https://substack.com/@architg1" }
+    ]
+  },
+  "education": [
+    {
+      "institution": "The University of Texas MD Anderson UTHealth Houston Graduate School of Biomedical Sciences",
+      "area": "Neuroscience",
+      "studyType": "PhD",
+      "startDate": "2024-08",
+      "endDate": "",
+      "summary": "Advisor: Dr. John H. Byrne."
+    },
+    {
+      "institution": "Nanyang Technological University, Singapore",
+      "area": "Computer Science",
+      "studyType": "B.Eng.",
+      "startDate": "2020-08",
+      "endDate": "2024-05"
+    }
+  ],
+  "work": [
+    {
+      "name": "Department of Neurobiology & Anatomy, UTHealth Houston",
+      "position": "Graduate Student",
+      "startDate": "2025-03",
+      "endDate": "",
+      "summary": "Dr. John H. Byrne"
+    },
+    {
+      "name": "Department of Neurosurgery, MD Anderson Cancer Center",
+      "position": "Graduate Rotation Student",
+      "startDate": "2025-01",
+      "endDate": "2025-03",
+      "summary": "Dr. Kadir C. Akdemir"
+    },
+    {
+      "name": "MD Anderson Cancer Center, TRACTION",
+      "position": "Computational Biology Intern",
+      "startDate": "2023-05",
+      "endDate": "2023-08",
+      "summary": "Dr. Timothy Heffernan"
+    },
+    {
+      "name": "Department of Computer Science, Rice University",
+      "position": "Undergraduate Researcher",
+      "startDate": "2023-01",
+      "endDate": "2023-08",
+      "summary": "Dr. Arlei Silva"
+    },
+    {
+      "name": "School of Mechanical & Aerospace Engineering, NTU",
+      "position": "Research Assistant",
+      "startDate": "2022-08",
+      "endDate": "2022-12",
+      "summary": "Dr. Ablimit Aili"
+    },
+    {
+      "name": "SP Group–NTU Joint Lab, Singapore",
+      "position": "Research Assistant",
+      "startDate": "2022-02",
+      "endDate": "2022-04"
+    }
+  ],
+  "awards": [
+    { "title": "Travel Scholarship", "date": "2026", "awarder": "Neural Data Analysis Workshop, Flatiron Institute" },
+    { "title": "Trainee Professional Development Award", "date": "2025", "awarder": "Society for Neuroscience" },
+    { "title": "First Place, Pre-Candidacy Elevator Pitch", "date": "2025", "awarder": "Neuroscience Program Retreat" },
+    { "title": "Third Place, Pre-Candidacy Student Seminar Series", "date": "2025", "awarder": "Cancer Biology Program" },
+    { "title": "Travel Award", "date": "2025", "awarder": "Neuroscience Program" },
+    { "title": "First Place, Hanna Student Poster Award", "date": "2023", "awarder": "Community Modeling and Analysis System Conference" },
+    { "title": "First Place, AI Space Challenge", "date": "2022" },
+    { "title": "President's Research Scholar", "date": "2022", "awarder": "Nanyang Technological University" }
+  ],
+  "presentations": [
+    { "title": "Tensor component analysis of egestive priming in Aplysia", "venue": "Society for Neuroscience Annual Meeting, San Diego, CA", "date": "2025", "note": "Poster" },
+    { "title": "Dimensionality reduction reveals neuronal ensembles mediating motor behavior", "venue": "Neuroscience Fall Symposium, Houston, TX", "date": "2025", "note": "Oral" },
+    { "title": "Finding doubles in malignant peripheral nerve sheath tumors", "venue": "Cancer Biology Student Seminar Series, Houston, TX", "date": "2024", "note": "Oral" },
+    { "title": "Predicting precipitable water vapour using explainable machine learning", "venue": "22nd Community Modeling and Analysis System Conference, Chapel Hill, NC", "date": "2023", "note": "Poster" },
+    { "title": "A low-cost lane-following algorithm for cyber-physical robots", "venue": "10th International Conference of Undergraduate Research, Singapore", "date": "2022", "note": "Oral" }
+  ],
+  "supervision": [],
+  "teaching": [],
+  "visits": [],
+  "volunteer": [
+    { "position": "Vice Chair, Hackers for Charity", "organization": "NTU Open Source Society", "term": "2022.08 – 2023.05", "date": "2022-08" },
+    { "position": "Honorary General Secretary", "organization": "NTU Social Impact Catalyst", "term": "2021.08 – 2022.07", "date": "2021-08" }
+  ],
+  "languages": []
+}

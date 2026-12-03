@@ -1,0 +1,106 @@
+---
+// CV — an overview, not the whole record; the full account is the PDF in
+// public/cv/. Content comes from src/data/resume.json (JSON Resume schema,
+// plus custom sections it has no slot for).
+import Layout from '../../layouts/Layout.astro';
+import {
+  educationSorted, workSorted, awardsSorted, presentationsSorted, volunteerSorted,
+  dateRange, formatDate,
+} from '../../lib/resume';
+
+const sections = [
+  {
+    key: 'education',
+    label: 'Education',
+    items: educationSorted().map((e) => ({
+      when: dateRange(e.startDate, e.endDate),
+      title: `${e.studyType} in ${e.area}`,
+      org: e.institution,
+      detail: [e.score, e.summary].filter(Boolean).join(' · '),
+      note: e.thesis ? `Thesis: ${e.thesis}${e.thesisNote ? ` — ${e.thesisNote}` : ''}` : undefined,
+    })),
+  },
+  {
+    key: 'awards',
+    label: 'Awards and grants',
+    items: awardsSorted().map((a) => ({
+      when: formatDate(a.date),
+      title: a.title,
+      org: a.awarder,
+      detail: a.summary,
+    })),
+  },
+  {
+    key: 'work',
+    label: 'Research and work',
+    items: workSorted().map((w) => ({
+      when: dateRange(w.startDate, w.endDate),
+      title: w.position,
+      org: [w.name, w.location].filter(Boolean).join(', '),
+      detail: w.summary,
+    })),
+  },
+  {
+    key: 'presentations',
+    label: 'Presentations',
+    items: presentationsSorted().map((p) => ({
+      when: formatDate(p.date),
+      title: p.title,
+      org: p.venue,
+      detail: p.note,
+    })),
+  },
+  {
+    key: 'service',
+    label: 'Leadership',
+    items: volunteerSorted().map((v) => ({
+      when: v.term,
+      title: v.position,
+      org: v.organization,
+      detail: v.summary,
+    })),
+  },
+];
+
+
+---
+
+<Layout title="CV" active="cv">
+  <main class="wrap">
+    <section class="row page-head" data-reveal>
+      <div></div>
+      <div>
+        <h1 class="page-title">Curriculum Vitae</h1>
+        <p class="page-intro">An overview of my education, research, and awards. The full CV is in the <a href={`${import.meta.env.BASE_URL}cv/archit-gupta-cv.pdf`}>PDF</a>.</p>
+      </div>
+    </section>
+
+    {sections.map((s) => (
+      <section class="row" data-reveal>
+        <h2 class="label">{s.label}</h2>
+        <ol class="list cv">
+          {s.items.map((item) => (
+            <li>
+              <span class="meta">{item.when}</span>
+              <div>
+                {item.title && <span class="title">{item.title}</span>}
+                {item.org && <span class="sub">{item.org}</span>}
+                {item.detail && <span class="sub">{item.detail}</span>}
+                {item.note && <span class="sub">{item.note}</span>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </main>
+</Layout>
+
+<style>
+  .page-intro a { color: var(--ink); text-decoration-color: var(--accent); }
+  .cv > li { grid-template-columns: 9rem minmax(0, 1fr); padding-bottom: 1.2rem; }
+  .title { display: block; }
+  @media (max-width: 520px) {
+    .cv > li { grid-template-columns: 1fr; gap: .1rem; }
+  }
+</style>

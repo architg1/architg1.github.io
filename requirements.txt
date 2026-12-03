@@ -1,0 +1,2 @@
+# scripts/build_thumbs.py — renders first-page thumbnails from publication PDFs
+PyMuPDF>=1.24

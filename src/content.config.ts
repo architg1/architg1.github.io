@@ -1,7 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { XMLParser } from 'fast-xml-parser';
-import { site } from './site.config';
+import { readFileSync } from 'node:fs';
 
 // Publications: one Markdown file per paper in src/content/publications/.
 // Frontmatter carries the metadata; the Markdown body IS the abstract shown
@@ -75,22 +75,17 @@ const publications = defineCollection({
   }),
 });
 
-// Notes: mirrored from the Substack RSS feed at build time (the feed carries
-// each post's full HTML). Substack stays the place to write; the site picks a
-// new post up on its next build (every push, and once a day, see deploy.yml).
+// Notes: mirrored from a snapshot of the Substack RSS feed (the feed carries
+// each post's full HTML) in src/data/substack.xml. Substack turns away
+// GitHub Actions (HTTP 403), so the snapshot is refreshed locally with
+// `npm run notes` after publishing a post, then committed.
 // ponytail: Substack's feed only lists the ~20 newest posts; older ones drop
 // off the site past that. Snapshot them to Markdown here if that ever matters.
 const notes = defineCollection({
   loader: {
     name: 'substack',
     load: async ({ store, parseData }) => {
-      // Substack turns away bare requests from cloud IPs (GitHub Actions);
-      // a browser User-Agent gets the feed.
-      const res = await fetch(`${site.substack}/feed`, {
-        headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36' },
-      });
-      if (!res.ok) throw new Error(`Substack feed: HTTP ${res.status}`);
-      const xml = new XMLParser({ ignoreAttributes: false }).parse(await res.text());
+      const xml = new XMLParser({ ignoreAttributes: false }).parse(readFileSync('src/data/substack.xml', 'utf8'));
       const items = [xml.rss.channel.item ?? []].flat();
       store.clear();
       for (const it of items) {

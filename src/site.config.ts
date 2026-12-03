@@ -41,7 +41,7 @@ export const site = {
     'Population encoding',
   ],
 
-  // Substack publication: notes are mirrored from its RSS feed at build time.
+  // Substack publication (notes are mirrored from src/data/substack.xml).
   substack: 'https://architg1.substack.com',
 
   socials: [

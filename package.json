@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "thumbs": "python3 scripts/build_thumbs.py",
+    "notes": "curl -sfL https://architg1.substack.com/feed -o src/data/substack.xml",
     "images": "node scripts/compress_images.mjs"
   },
   "dependencies": {

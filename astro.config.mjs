@@ -44,6 +44,14 @@ export default defineConfig({
   // GitHub Pages user site (architg1/architg1.github.io).
   site: 'https://architg1.github.io',
   base: BASE,
+  image: {
+    // Book covers (src/lib/covers.ts), fetched at build time and served from here.
+    remotePatterns: [
+      { protocol: 'https', hostname: '**.gr-assets.com' },
+      { protocol: 'https', hostname: '**.goodreads.com' },
+      { protocol: 'https', hostname: 'm.media-amazon.com' },
+    ],
+  },
   integrations: [
     prefixRootLinks,
     mdx(),

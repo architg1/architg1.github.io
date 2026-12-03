@@ -5,10 +5,10 @@
 
 export const site = {
   name: 'Archit Gupta',
-  role: 'PhD Student',
+  role: 'PhD Candidate',
   affiliation: {
     name: 'Byrne Lab',
-    url: 'https://med.uth.edu/nba/faculty-labs/byrne-lab/',
+    url: 'https://med.uth.edu/neuroscience/faculty-labs/byrne-lab/',
   },
   university: 'UTHealth Houston',
   // Under the name on the personal pages (notes), instead of "role, university".
@@ -21,15 +21,15 @@ export const site = {
   ogImage: 'profile_pic.jpg',
 
   // One short line that introduces you. Markdown-free, plain text for now.
-  tagline: 'PhD student in neuroscience at UTHealth Houston.',
+  tagline: 'PhD candidate in neuroscience at UTHealth Houston.',
 
   // Homepage search/share snippet. Keep it between 25 and 160 characters.
   description:
-    'Archit Gupta, PhD student in neuroscience at UTHealth Houston, investigating circuit mechanisms of learning and memory.',
+    'Archit Gupta, PhD candidate in neuroscience at UTHealth Houston, investigating circuit mechanisms of learning and memory.',
 
   // Third-person bio for machines: the homepage Person JSON-LD and /llms.txt.
   bio:
-    'Archit Gupta is a PhD student in neuroscience in the Byrne lab at the University of Texas Health Science Center at Houston, developing computational tools to understand how neural circuit dynamics support learning and memory.',
+    'Archit Gupta is a PhD candidate in neuroscience in the Byrne lab at the University of Texas Health Science Center at Houston, developing computational tools to understand how neural circuit dynamics support learning and memory.',
 
   // Research themes, most current first. Feed the Person JSON-LD
   // (`knowsAbout`) and the themes list in /llms.txt.

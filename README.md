@@ -19,6 +19,7 @@ npm run dev   # http://localhost:4321
 | Publications | `src/content/publications/*.md` (one file per paper, see the README there) |
 | CV | `src/data/resume.json` and the PDF in `public/cv/` |
 | Notes (blog) | Your Substack. After publishing a post, run `npm run notes` (saves the feed to `src/data/substack.xml`), commit and push |
+| Books | Goodreads → My Books → Import and export → Export Library. Then `npm run books` (reads the newest export in ~/Downloads, writes `src/data/books.json`), commit and push |
 
 Paper thumbnails: drop the PDF in `public/papers/`, set `file:` in the paper's
 frontmatter, then `pip install -r requirements.txt && npm run thumbs`.

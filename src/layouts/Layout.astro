@@ -52,15 +52,16 @@ const workNav = [
 ];
 const personalNav = [
   ...notesItem,
+  { name: 'Books', href: `${base}books/`, key: 'books' },
   { name: 'Work', href: base, key: 'work' },
 ];
-const current = active ?? (Astro.url.pathname === base ? 'home' : undefined);
+const current = active ?? (Astro.url.pathname === base ? 'home' : Astro.url.pathname.startsWith(`${base}books/`) ? 'books' : undefined);
 
 // Work pages (home, news, publications, CV) are on the light palette; the
 // personal side (notes and the footer pages) on the swapped one. That's the
 // "Auto" of the footer switch; picking Light or Dark there overrides it on
 // every page. The subtitle under the name changes with it.
-const personal = new RegExp(`^${base}notes(/|$)`).test(Astro.url.pathname);
+const personal = new RegExp(`^${base}(notes|books)(/|$)`).test(Astro.url.pathname);
 const defaultTheme = personal ? 'dark' : 'light';
 const nav = personal ? personalNav : workNav;
 // The other side's labels, for the scramble on arrival (see the script).
@@ -565,7 +566,7 @@ const otherNav = (personal ? workNav : personalNav).map((l) => l.name);
       const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const PAPER: Record<string, string> = { light: '#c0d5ee', dark: '#7d300e' };
       const INK: Record<string, string> = { light: '#7d300e', dark: '#c0d5ee' };
-      const PERSONAL = new RegExp(`^${import.meta.env.BASE_URL}notes(/|$)`);
+      const PERSONAL = new RegExp(`^${import.meta.env.BASE_URL}(notes|books)(/|$)`);
       const sideOf = (path: string) => (PERSONAL.test(path) ? 'personal' : 'work');
       const here = sideOf(location.pathname);
       const themeFor = (side: string) => theme.get() ?? (side === 'personal' ? 'dark' : 'light');

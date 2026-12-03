@@ -10,7 +10,7 @@
 //   • notes            → Substack, via src/content.config.ts
 import Layout from '../layouts/Layout.astro';
 import { site } from '../site.config';
-import { getPublications, yearOf, pubHref, venueLine } from '../lib/pubs';
+import { getPublications, yearOf, pubHref } from '../lib/pubs';
 import { getNotes, noteHref } from '../lib/notes';
 import { personLd, jsonLd } from '../lib/seo';
 
@@ -45,7 +45,7 @@ const personJson = jsonLd({ '@context': 'https://schema.org', ...personLd(Astro.
 
     <section data-reveal class="row">
       <h2 class="label">Before</h2>
-      <p class="body">Computer Science (BEng) at <a href="https://www.ntu.edu.sg">Nanyang Technological University</a>, Singapore. Research on fair and interpretable machine learning at NTU, flood evacuation networks at Rice University, and cancer genomics at <a href="https://www.mdanderson.org">MD Anderson Cancer Center</a>.</p>
+      <p class="body">Computer Science (BEng) at <a href="https://www.ntu.edu.sg">Nanyang Technological University</a>, Singapore. Research on fair and interpretable machine learning at NTU, flood evacuation networks at Rice University, and cancer genomics at MD Anderson Cancer Center.</p>
     </section>
 
     <section data-reveal class="row">
@@ -61,7 +61,7 @@ const personJson = jsonLd({ '@context': 'https://schema.org', ...personLd(Astro.
             <span class="meta">{yearOf(p)}</span>
             <span>
               <a href={pubHref(p)}>{p.data.title}</a>
-              <span class="sub">{venueLine(p)}</span>
+              <span class="sub">{p.data.venueShort ?? p.data.venue}</span>
             </span>
           </li>
         ))}
@@ -142,13 +142,6 @@ const personJson = jsonLd({ '@context': 'https://schema.org', ...personLd(Astro.
     position: absolute; left: 38%; right: 0; top: 38%; bottom: 0;
     background: var(--accent);
     transition: transform .7s cubic-bezier(.22, .61, .36, 1);
-  }
-  /* Dark theme: on the orange paper a filled grey-blue block is too loud,
-     so the block becomes a thin grey-blue outline drawn over the photo,
-     like a crop mark. */
-  :global(html[data-theme='dark']) .portrait .block {
-    z-index: 1; pointer-events: none;
-    background: transparent; box-shadow: inset 0 0 0 2px var(--accent);
   }
   /* Opening, driven by GSAP tweening --p from 1 to 0 (script above). It
      uses the separate `translate`/`scale` properties, so it never fights the

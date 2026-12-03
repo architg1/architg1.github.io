@@ -54,7 +54,7 @@ const workNav = [
 const personalNav = [
   ...notesItem,
   { name: 'Books', href: `${base}books/`, key: 'books' },
-  { name: 'Work', href: base, key: 'work' },
+  { name: 'Home', href: base, key: 'work' },
 ];
 const current = active ?? (Astro.url.pathname === base ? 'home' : Astro.url.pathname.startsWith(`${base}books/`) ? 'books' : undefined);
 

@@ -52,8 +52,7 @@ const groups = groupByYear(all.filter((p) => p !== lead));
             return (
               <li>
                 <a class="thumb" href={pubHref(p)} aria-hidden="true" tabindex="-1">
-                  {thumb && <span class="block" />}
-                  {thumb && <img src={thumb} alt="" loading="lazy" onload="this.parentNode.classList.add('loaded')" />}
+                  {thumb && <img src={thumb} alt="" loading="lazy" />}
                 </a>
                 <div>
                   <a class="title" href={pubHref(p)}>{p.data.title}</a>
@@ -97,10 +96,7 @@ const groups = groupByYear(all.filter((p) => p !== lead));
   .list .actions a { text-decoration: underline; text-decoration-color: var(--line); }
   .list .actions a:hover { text-decoration-color: var(--accent); }
 
-  /* Thumbnail: the covers are black and white anyway, so instead of a colour
-     reveal they borrow the portrait's motion. An accent square hides behind
-     the page; on hover the page lifts up-left and grows a little while the
-     square slides out down-right. */
+  /* Thumbnail: on hover the page lifts up-left and grows a little. */
   .thumb { display: block; align-self: start; position: relative; isolation: isolate; }
   .thumb img {
     position: relative; z-index: 1;
@@ -108,20 +104,10 @@ const groups = groupByYear(all.filter((p) => p !== lead));
     outline: 1px solid var(--line);
     transition: transform .7s cubic-bezier(.22, .61, .36, 1);
   }
-  .thumb .block {
-    position: absolute; right: 0; bottom: 0; width: 60%; aspect-ratio: 1 / 1;
-    background: var(--accent);
-    transition: transform .7s cubic-bezier(.22, .61, .36, 1);
-    /* Hidden until the lazy image has loaded, so the square never shows
-       on its own before the page covers it. */
-    visibility: hidden;
-  }
-  .thumb.loaded .block { visibility: visible; }
   @media (hover: hover) {
     .pubs > li:hover .thumb img { transform: translate(-3%, -2%) scale(1.04); }
-    .pubs > li:hover .thumb .block { transform: translate(26%, 22%); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .thumb img, .thumb .block { transition: none; }
+    .thumb img { transition: none; }
   }
 </style>

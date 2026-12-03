@@ -1,8 +1,6 @@
 ---
-// The lead entry at the top of the News, Notes and Publications pages: the
-// newest (or chosen) item, larger than the rest, with its picture on an accent
-// square. Same move as the homepage portrait: the square peeks out from
-// behind the picture, and on hover the two pull apart.
+// The lead entry at the top of the Notes and Publications pages: the newest
+// (or chosen) item, larger than the rest, with its picture.
 //
 // Two layouts:
 //   default   label + picture in the left column, text on the right
@@ -23,7 +21,6 @@ const { href, img, alt = '', label = 'Latest', page = false, overlay = false } =
     <h2 class="label">{label}</h2>
     {img && !overlay && (
       <a class:list={['pic', { page }]} href={href} tabindex="-1" aria-hidden="true">
-        <span class="block"></span>
         <img src={img} alt={alt} />
       </a>
     )}
@@ -31,7 +28,6 @@ const { href, img, alt = '', label = 'Latest', page = false, overlay = false } =
   <div class="body">
     {img && overlay && (
       <a class:list={['pic', 'big']} href={href}>
-        <span class="block"></span>
         <img src={img} alt={alt} />
         <span class="on"><slot name="on" /></span>
       </a>
@@ -45,11 +41,9 @@ const { href, img, alt = '', label = 'Latest', page = false, overlay = false } =
   .side { display: flex; flex-direction: column; gap: 1.2rem; }
   .body { max-width: 38em; }
 
-  /* Picture on its square. The padding leaves room bottom-right for the
-     square to show; the square sits under the lower-right of the picture. */
   .pic {
     position: relative; isolation: isolate; display: block; align-self: start;
-    width: min(100%, 19rem); padding: 0 11% 11% 0;
+    width: min(100%, 17rem);
   }
   .pic.page { width: min(100%, 14rem); }
   .pic.big { width: min(100%, 27rem); margin-bottom: 1.2rem; }
@@ -60,17 +54,11 @@ const { href, img, alt = '', label = 'Latest', page = false, overlay = false } =
   /* Photos are cropped square, like the portrait; paper pages keep their shape. */
   .pic:not(.page) img { aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 30%; }
   .pic.page img { outline: 1px solid var(--line); }
-  .pic .block {
-    position: absolute; right: 0; bottom: 0; width: 58%; aspect-ratio: 1 / 1;
-    background: var(--accent);
-    transition: transform .7s cubic-bezier(.22, .61, .36, 1);
-  }
   @media (hover: hover) {
     .feature:hover .pic img { transform: translate(-3%, -3%) scale(1.04); }
-    .feature:hover .pic .block { transform: translate(6%, 12%); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .pic img, .pic .block { transition: none; }
+    .pic img { transition: none; }
   }
 
   /* Title set on the picture: a paper-coloured label at the bottom left. */

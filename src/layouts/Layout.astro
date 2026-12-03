@@ -181,9 +181,9 @@ const otherNav = (personal ? workNav : personalNav).map((l) => l.name);
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href={`${base}sitemap-index.xml`} />
     {showNotes && <link rel="alternate" type="application/rss+xml" title={`Notes · ${site.name}`} href={`${site.substack}/feed`} />}
-    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
-    <link rel="icon" href={`${base}favicon-32.png`} type="image/png" sizes="32x32" />
-    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+    <link rel="icon" href={`${base}favicon.svg?v=2`} type="image/svg+xml" />
+    <link rel="icon" href={`${base}favicon-32.png?v=2`} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png?v=2`} />
     <!-- Link previews (Open Graph + Twitter/X, Bluesky, LinkedIn, Slack …). -->
     <meta property="og:site_name" content={site.name} />
     <meta property="og:type" content={ogType} />

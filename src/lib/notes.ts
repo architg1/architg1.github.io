@@ -23,7 +23,7 @@ export async function hasPublishedNotes(): Promise<boolean> {
   return (await getCollection('notes', ({ data }) => !data.draft && !data.unlisted)).length > 0;
 }
 
-export const noteHref = (n: Note) => `${import.meta.env.BASE_URL}notes/${n.id}/`;
+export const noteHref = (n: Note) => n.data.source ? n.data.url : `${import.meta.env.BASE_URL}notes/${n.id}/`;
 
 /**
  * The opening of a note as plain text, for the lead on /notes/: the post's

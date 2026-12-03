@@ -97,6 +97,10 @@ const notes = defineCollection({
         });
         store.set({ id, data, body: html, rendered: { html } });
       }
+      // Pieces published elsewhere: listed with the notes, linking out.
+      for (const { id, ...rest } of JSON.parse(readFileSync('src/data/external-notes.json', 'utf8'))) {
+        store.set({ id, data: await parseData({ id, data: rest }), body: '' });
+      }
     },
   },
   schema: z.object({
@@ -110,6 +114,9 @@ const notes = defineCollection({
     unlisted: z.boolean().default(false),
     // The post on Substack (comments, likes, sharing live there).
     url: z.string(),
+    // Set for pieces published elsewhere (src/data/external-notes.json): the
+    // outlet's name. Such notes have no page here; they link straight to `url`.
+    source: z.string().optional(),
     // Cover image (the feed's enclosure), shown when this note leads /notes/.
     picture: z.string().optional(),
     pictureAlt: z.string().optional(),

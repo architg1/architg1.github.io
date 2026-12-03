@@ -10,7 +10,7 @@ import NoteEnd from '../../components/notes/NoteEnd.astro';
 
 export async function getStaticPaths() {
   const notes = await getNotes({ includeUnlisted: true });
-  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+  return notes.filter((note) => !note.data.source).map((note) => ({ params: { id: note.id }, props: { note } }));
 }
 
 interface Props {

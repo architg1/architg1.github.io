@@ -20,7 +20,7 @@ for (const n of notes.filter((x) => x !== lead)) {
 }
 const fmtDate = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 const iso = (d: Date) => d.toISOString().slice(0, 10);
-const mins = (n: Note) => `${readMinutes(n.body ?? '')} min read`;
+const mins = (n: Note) => n.data.source ? `In ${n.data.source}` : `${readMinutes(n.body ?? '')} min read`;
 ---
 
 <Layout title="Notes" description="Essays on brains, minds and machines, from my Substack." active="notes" noindex={notes.length === 0}>
